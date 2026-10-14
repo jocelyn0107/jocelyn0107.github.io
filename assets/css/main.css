@@ -22,6 +22,9 @@
 .d-none {
   display: none;
 }
+.mb_10{
+  margin-bottom: 10px;
+}
 
 .section .fp-is-overflow {
   width: 100%;
@@ -40,6 +43,9 @@
 
 #fp-nav.fp-right li:last-child {
   display: none;
+}
+.modal_scroll img{
+  margin: 0 auto;
 }
 
 
