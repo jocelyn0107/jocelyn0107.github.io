@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>로히어</title>
+<!-- <link rel="shortcut icon" href="../../lawhere/images/favicon.png" type="image/x-icon"> -->
+<!-- css -->
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/reset.css">
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/common.css">
+<link rel="stylesheet" href="/lawhere/plugins/swiper/swiper.min.css">
+<link rel="stylesheet" href="/lawhere/css/ui.css">
+</head> 
+
+<body>
+    <!-- s:skip navigation -->
+    <div id="skipnavigation">
+        <ul class="skip">
+            <li><a href="#gnb">메인메뉴 바로가기</a></li>
+            <li><a href="#contents">본문내용 바로가기</a></li>
+        </ul>
+    </div>
+    <!-- e:skip navigation -->
+
+    <!-- s:modal vaild -->
+    <div class="modal_popup" id="modaValid" data-target="#modaValid">
+        <div class="modal_wrap_s">
+            <div class="modal_top_w_s">
+                <div class="modal_exit">
+                    <img src="/lawhere/images/icon_exit.svg" alt="LAWHERE">
+                </div>                
+            </div>    
+            <div class="modal_icon">
+                <img src="/lawhere/images/icon_warning.svg" alt="LAWHERE">
+            </div>
+            <div class="modal_contents">
+                <div>항목을 모두 선택(작성)해주세요.</div>
+            </div>
+            <div class="modal_btn_w">
+                <button class="modal_btn brown">확인</button>
+                <button class="modal_btn grey">닫기</button>
+            </div>
+        </div>
+    </div>
+    <!-- e:modal vaild -->
+
+    <!-- s:modal privacy -->
+    <div class="modal_popup" id="modaPrivacy" data-target="#modaPrivacy">
+        <div class="modal_wrap_s">
+            <div class="modal_top_w_s">
+                <div class="modal_exit">
+                    <img src="/lawhere/images/icon_exit.svg" alt="LAWHERE">
+                </div>                
+            </div>    
+            <div class="modal_icon">
+                <img src="/lawhere/images/icon_warning.svg" alt="LAWHERE">
+            </div>
+            <div class="modal_contents">
+                <div>개인정보수집이용 동의에 체크해주세요.</div>
+            </div>
+            <div class="modal_btn_w">
+                <button class="modal_btn brown">확인</button>
+                <button class="modal_btn grey">닫기</button>
+            </div>
+        </div>
+    </div>
+    <!-- e:modal privacy -->
+
+    <!-- s:modal inquiry -->
+    <div class="modal_popup" id="modalInquiry" data-target="modalInquiry">
+        <div class="modal_wrap_m">
+            <div class="modal_top_w_s">
+                <div class="modal_exit">
+                    <img src="/lawhere/images/icon_exit.svg" alt="LAWHERE">
+                </div>                
+            </div>    
+            <div class="modal_icon">
+                <img src="/lawhere/images/icon_check.svg" alt="LAWHERE">
+            </div>
+            <div class="modal_title">사건 검토 문의가 완료 되었습니다.</div>
+            <div class="modal_s_content">
+                <div class="scroll">
+                    - 담당 변호사가 검토 후 예상시간, 어떤 유형의 상담이 좋을 지 답변해 드립니다.<br>
+                    - 기간은 최소 1-2 일 정도 소요될 예정입니다.<br>
+                    - 계약서 검토가 완료되면 문자로 안내할 예정입니다.<br>
+                    - 예약 및 문의 확인 메뉴에서 본인인증 후 검토 진행사항 및 답변을 확인하실 수 있습니다.
+                </div>
+            </div>
+            <div class="modal_btn_w">
+                <button class="modal_btn brown" onclick="location.href='index.html'">홈으로</button>
+                <button class="modal_btn grey">닫기</button>
+            </div>
+        </div>
+    </div>
+    <!-- e:modal call reservaion -->
+
+    <!-- wrap -->
+    <div class="wrap">
+        <!-- header -->
+        <div class="header">
+            <h1>
+                <a href="admin_index.html">
+                    <span class="forWeb"><img src="/lawhere/images/logo.svg " alt="LAWHERE"></span>
+                    <span class="forMobile"><img src="/lawhere/images/logo_m.svg " alt="LAWHERE"></span>
+                </a>
+            </h1>
+            <button class="btnMenu forMobile">메인 메뉴</button> <!-- forMobile -->
+            <!-- gnb -->
+            <div id="gnb" class="mGnb">
+                <h2 class="sound_only">메인 메뉴</h2>
+                <div class="modalBg"></div> 
+                <div class="list">
+                    <button class="close forMobile">메뉴 닫기</button> <!-- forMobile -->
+                    <ul>
+                        <li> <!-- 선택된 메뉴 :  class="active" -->
+                            <a href="#"><span>로히어 소개</span></a>
+                            <ul>
+                                <li><a href="a_greeting.html">인사말</a></li> <!-- 선택된 메뉴 :  class="active" -->
+                                <li><a href="a_location.html">오시는 길</a></li>
+                                <li><a href="a_news.html">언론보도</a></li>
+                                <li><a href="a_member.html">구성원 소개</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="a_legal_q&a.html"><span>법률  Q&A</span></a>
+                        </li>
+                        <li>
+                            <a href="a_law_search.html"><span>판례 검색</span></a>
+                        </li>
+                        <li class="active">
+                            <a href="#"><span>상담 문의</span></a>
+                            <ul>
+                                <li><a href="a_reservation.html">상담 예약</a></li>
+                                <li><a href="a_case_inquiry">사건 문의</a></li>
+                                <li><a href="a_reservation_check.html">예약 확인 </a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#"><span>관리자</span></a>
+                            <ul>
+                                <li><a href="admin_news.html">언론보도</a></li>
+                                <li><a href="admin_legal_q&a.html">법률 Q&A</a></li>
+                                <li><a href="admin_reservation.html">예약 및 문의 확인</a></li>
+                                <li><a href="admin_law_management.html">판례 관리</a></li>
+                                <li class="gnb_logout"><a>로그아웃</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- //gnb -->
+        </div>
+        <!-- //header -->
+
+        <!-- main1 -->
+        <div class="main_halfscreen main_location">
+            <div class="main_wrap_inner position-relative h-100">
+                <!-- s:breadcrumb -->
+                <div class="breadscrumb">
+                    <div class="home">홈</div>
+                    <div class="arrow"></div>
+                    <div>상담 문의</div>
+                    <div class="arrow"></div>
+                    <div>사건 문의</div>
+                </div>
+                <!-- e:breadcrumb -->
+                <!-- title area -->
+                <div class="title_area">
+                    <div class="en">incident inquiry</div>
+                    <div class="ko">사건 문의</div>
+                </div>
+            </div>
+        </div>
+        <!-- //main1 -->
+
+        <div class="mGrid1">
+            <!-- main2 -->
+            <div class="main">
+                <div class="wrap_inner ">
+                    <!-- s:계약서 및 사건 검토 폼 -->
+                    <div class="reserv_form">
+                        <div class="title">계약서 및 사건 검토</div>
+                        <!-- s:상담내용 및예약자정보 -->
+                        <div class="con_reserve_info_input">
+                            <div class="info_wrap">
+                                <div class="user_info">
+                                    <div class="div">
+                                        <div>문의 유형 선택<span>*</span></div>
+                                        <div>
+                                            <div class="radio_area mb-3">
+                                                <input type="radio" class="input_radio" id="reRadio01" name="reRadio" checked>
+                                                <label for="reRadio01">계약서 검토<span>계약서를 검토해드립니다.</span></label>
+                                            </div>
+                                            <div class="radio_area">
+                                                <input type="radio" class="input_radio" id="reRadio02" name="reRadio">
+                                                <label for="reRadio02">사건 검토<span>고소장, 소장, 판결문 등을 검토해드립니다.</span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="div">
+                                        <div>파일 첨부<span>*</span></div>
+                                        <div class="filebox">
+                                            <input class="upload-name input" value="파일선택" disabled="disabled">
+                                            <label for="ex_filename" class="btn_main_style">첨부</label> 
+                                          <input type="file" id="ex_filename" class="upload-hidden"> 
+                                        </div>
+                                    </div>
+                                    <div class="div">
+                                        <div>상담 내용<span>*</span></div>
+                                        <textarea class="textarea" placeholder="간단한 사건 내용, 상담하고자 하는 내용을 작성해주세요."></textarea>
+                                    </div>
+                                </div>
+                                <div class="hr_b"></div>
+                                <div class="con_title">예약자 정보</div>
+                                <div class="user_info">
+                                    <div class="div">
+                                        <div>이름<span>*</span></div>
+                                        <input type="text" class="input">
+                                    </div>
+                                    <div class="div">
+                                        <div>연락처<span>*</span></div>
+                                        <div class="position-relative">
+                                            <input type="num" class="input" placeholder="숫자만 입력해주세요." maxlength="11">
+                                            <div class="input_helper chk_01">인증번호가 발송되었습니다.</div>
+                                        </div>
+                                        <button type="button" class="btn_main_style btn_num_chk">인증</button>
+                                    </div>
+                                    <div class="div">
+                                        <div>인증번호<span>*</span></div>
+                                        <div class="position-relative">
+                                            <input type="num" class="input" id="numCheck" placeholder="숫자만 입력해주세요." maxlength="4">
+                                            <div class="input_helper chk_02">인증이 완료되었습니다.</div>
+                                            <div class="input_helper chk_03">인증번호를 확인해주세요.</div>
+                                        </div>
+                                        <button type="button" class="btn_main_style" onclick="numCheckClick()">확인</button>
+                                    </div>
+                                </div>
+                                <!-- s:개인정보 처리방침 -->
+                                <div class="mt-5">
+                                    <div>
+                                        <div class="checkbox">
+                                            <input type="checkbox" name="checkbox1" id="mCheck" checked>
+                                            <label class="label" for="mCheck">개인정보수집 이용동의</label>
+                                            <button class="btn_privacy">전문보기</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- e:개인정보 처리방침 -->
+                                <div class="text-center mt-5">
+                                    <button type="button" class="btn_popup btn_main_style btn_inquiry">문의하기</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- e:상담내용 및예약자정보 -->
+                    </div>
+                    <!-- e:계약서 및 사건 검토 폼 -->
+                </div>
+            </div>
+            <!-- //main2 -->
+        </div>
+    </div>
+    <!-- //wrap -->
+
+    <!-- footer -->
+    <div class="footer">
+    </div>
+    <!-- //footer -->
+
+    <script src="/lawhere/js/jquery-3.7.1.min.js"></script>
+    <script src="/lawhere/plugins/swiper/swiper.min.js"></script>
+    <script src="/lawhere/js/ui.js"></script>
+    <script src="/lawhere/js/fileinput.js"></script>
+    <script src="/lawhere/js/admin_ui.js"></script>
+</body>
+</html>

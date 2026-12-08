@@ -1,0 +1,43 @@
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 100;
+	font-display: swap;
+	src: local('Pretendard Thin'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Thin.woff2) format('woff2'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Thin.woff) format('woff');
+}
+
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 300;
+	font-display: swap;
+	src: local('Pretendard Light'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Light.woff2) format('woff2'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Light.woff) format('woff');
+}
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 400;
+	font-display: swap;
+	src: local('Pretendard Regular'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Regular.woff2) format('woff2'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Regular.woff) format('woff');
+}
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 500;
+	font-display: swap;
+	src: local('Pretendard Medium'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Medium.woff2) format('woff2'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Medium.woff) format('woff');
+}
+@font-face {
+	font-family: 'Pretendard';
+	font-weight: 700;
+	font-display: swap;
+	src: local('Pretendard Bold'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Bold.woff2) format('woff2'), url(https://test.s1.unipware.com/common/fonts_pretendard/Pretendard-Bold.woff) format('woff');
+}
+
+/* @font-face {
+    font-family: 'ChosunilboNM';
+    font-weight: 700;
+    font-style: normal;
+    src: url('../fonts/ChosunilboNM.eot');
+    src: url('../fonts/ChosunilboNM.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/ChosunilboNM.woff2') format('woff2'),
+        url('../fonts/ChosunilboNM.woff') format('woff'),
+        url('../fonts/ChosunilboNM.ttf') format("truetype");
+    font-display: swap;
+} */

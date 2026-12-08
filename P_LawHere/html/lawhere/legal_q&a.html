@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>로히어</title>
+<!-- <link rel="shortcut icon" href="../../lawhere/images/favicon.png" type="image/x-icon"> -->
+<!-- css -->
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/reset.css">
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/common.css">
+<link rel="stylesheet" href="../../lawhere/plugins/swiper/swiper.min.css">
+<link rel="stylesheet" href="../../lawhere/css/ui.css">
+</head>
+
+<body>
+
+    <!-- s:skip navigation -->
+    <div id="skipnavigation">
+        <ul class="skip">
+            <li><a href="#gnb">메인메뉴 바로가기</a></li>
+            <li><a href="#contents">본문내용 바로가기</a></li>
+        </ul>
+    </div>
+    <!-- e:skip navigation -->
+
+    <!-- wrap -->
+    <div class="wrap">
+        <!-- header -->
+        <div class="header">
+            <h1>
+                <a href="index.html">
+                    <span class="forWeb"><img src="../../lawhere/images/logo.svg " alt="LAWHERE"></span>
+                    <span class="forMobile"><img src="../../lawhere/images/logo_m.svg " alt="LAWHERE"></span>
+                </a>
+            </h1>
+            <button class="btnMenu forMobile">메인 메뉴</button> <!-- forMobile -->
+            <!-- gnb -->
+            <div id="gnb" class="mGnb">
+                <h2 class="sound_only">메인 메뉴</h2>
+                <div class="modalBg"></div> 
+                <div class="list">
+                    <button class="close forMobile">메뉴 닫기</button> <!-- forMobile -->
+                    <ul>
+                        <li> <!-- 선택된 메뉴 :  class="active" -->
+                            <a href="javascript:;"><span>로히어 소개</span></a>
+                            <ul>
+                                <li><a href="greeting.html">인사말</a></li> <!-- 선택된 메뉴 :  class="active" -->
+                                <li><a href="location.html">오시는 길</a></li>
+                                <li><a href="news.html">언론보도</a></li>
+                                <li><a href="member.html">구성원 소개</a></li>
+                            </ul>
+                        </li>
+                        <li class="active">
+                            <a href="legal_q&a.html"><span>법률  Q&A</span></a>
+                        </li>
+                        <li>
+                            <a href="law_search.html"><span>판례 검색</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:;"><span>상담 문의</span></a>
+                            <ul>
+                                <li><a href="reservation.html">상담 예약</a></li>
+                                <li><a href="case_inquiry.html">사건 문의</a></li>
+                                <li><a href="reservation_check.html">예약 및 문의 확인</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- //gnb -->
+        </div>
+        <!-- //header -->
+
+        <!-- main1 -->
+        <div class="main_halfscreen main_legal_qna">
+            <div class="main_wrap_inner position-relative h-100">
+                <!-- s:breadcrumb -->
+                <div class="breadscrumb">
+                    <div class="home">홈</div>
+                    <div class="arrow"></div>
+                    <div>법률 Q&A</div>
+                </div>
+                <!-- e:breadcrumb -->
+                <!-- title area -->
+                <div class="title_area legal">
+                    <div class="ko">법률 Q&A</div>
+                    <div class="slect_search">
+                        <!-- selectbox -->
+                        <div class="mt-3">
+                            <div class="select mr-3">
+                                <button class="sel">분류</button>
+                                <div class="lSel">
+                                    <button class="active">분류</button>
+                                    <button>분류</button>
+                                    <button>분류</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 검색 영역 -->
+                        <div class="search_area mt-3">
+                            <input type="text" class="input" placeholder="검색어를 입력해주세요.">
+                            <div>
+                                <button class="btn_search">검색</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="en mt-3">어떤 것이 궁금하신가요?</div>
+                </div>
+            </div>
+        </div>
+        <!-- //main1 -->
+
+        <div class="mGrid1">
+            <!-- main2 -->
+            <div class="main">
+                <div class="wrap_inner">
+                    <div class="qna_con_area">
+                        <table class="legal table_w">
+                            <tbody>
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[성범죄] 지하철 몰카(카메라등이용촬영) 혐의로 수사를 받게 되었는데 저는 억울해요(불기소 처분 받은 사례)</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            의뢰인은 평범한 대학생으로, 지하철에서 여대생을 촬영한 혐의로 수사를 받게 되었습니다. 지하철 내에서 일어난 범죄에 대해서는 철도특별사법경찰대에서 수사를 진행합니다.
+                                            <span class="d-block mt-4"></span>
+                                            우리는 이렇게 조력했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            ① 수사에 임하기 전 진술 방향에 관한 충분한 논의(예상 신문사항 제시 및 신문 트레이닝)<br>
+                                            ② 휴대폰 임의 제출 여부에 관한 논의
+                                            <span class="d-block mt-4"></span>
+                                            담당 변호사가 성심 성의껏 조력한 결과, 철도경찰대에서 ‘불기소(증거불충분)’ 의견으로 검찰에 송치하였고, 검사는 불기소 처분 결정을 하였습니다.
+                                            <span class="d-block mt-4"></span>
+                                            의뢰인은 대학생이라는 어린 나이에, ‘성범죄자’ 전과를 안고 살아갈 수 있었는데 변호인의 충분한 조력을 통해 범죄 혐의를 벗고, 억울함을 풀 수 있었습니다.
+                                            <span class="d-block mt-4"></span>
+                                            <img src="/lawhere/images/qna01.png" alt="LAWHERE">
+                                            <span class="d-block mt-4"></span>
+                                            #성범죄 #지하철불법촬영 #지하철휴대전화촬영 #지하철휴대폰촬영 #성범죄변호사 #성범죄전담변호사 #성범죄법률상담 #성범죄불기소
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[교통범죄] 집행유예 기간 중 무면허운전(도로교통법위반)으로 1심에서 법정구속 됐어요 도와주세요 – 항소심에서 벌금형 받고 집행유예 취소 면한 사례</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            의뢰인은 한 가정의 가장으로, 이혼한 전처와의 사이에서 자녀 셋을 두고 있는 평범한 자영업자였습니다.
+                                            <span class="d-block mt-4"></span>
+                                            의뢰인은 범행 당시 도로교통법위반(음주운전)죄로 징역 1년 6월에 집행유예 3년을 선고받아 면허가 취소된 상태였는데, 
+                                            집행유예기간 중 운전을 하다가 사고를 내어 무면허 사실이 발각되어 1심에서 징역 4개월을 선고받고 법정구속이 되었습니다.
+                                            <span class="d-block mt-4"></span>
+                                            의뢰인은 집행유예 기간 중에 이 사건 범죄를 저질렀기 때문에 항소심에서 벌금형을 받지 않으면 선행 범죄의 집행유예가 취소되어, 
+                                            추가로 징역 1년 6월을 살아야 하는 상황이었습니다.
+                                            <span class="d-block mt-4"></span>
+                                            우리는 이렇게 조력했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            ① 피고인 신문을 통해 피고인이 다시는 재범을 저지르지 않을 것이라는 굳은 의지를 재판장님께 호소했습니다.<br>
+                                            ② 무면허 사고로 인한 피해자와는 원만히 합의하였음을 강조하였습니다.<br>
+                                            ③ 피고인의 자녀들이 모두 건강이 좋지 않은 상태로, 피고인의 부재로 자녀들이 심각한 건강상의 위험에 빠질 수 있으니 실형 선고를 취소하고 벌금형을 내려주실 것을 읍소하였습니다.<br>
+                                            ④ 이밖에도 벌금형을 받을 수 있도록 양형 사유를 최선을 다 해 수집하여 변호인의견서와 변론요지서에 담아냈습니다.<br>
+                                            <span class="d-block mt-4"></span>
+                                            담당 변호사가 성심 성의껏 조력한 결과, 원심 판결이 취소되고 벌금 300만 원의 형을 선고받아 교도소 수감생활을 마칠 수 있었습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹범죄] 헤어진 여자친구가 하루에도 수십 통씩 전화하고, 저를 미행해요 - 접근금지가처분 신청 인용된 사례</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            의뢰인은 동거하던 여성과 잦은 다툼 끝에 헤어지기로 결정을 하고 함께 살던 집에서 나오게 됐습니다. 
+                                            이 과정에서 동거하던 여성은 자신의 분노를 참지 못 하고 집에 있는 집기류를 집어던지는 등으로 의뢰인에게 상해를 입히기도 했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            그런데 의뢰인이 전화를 받지 않으면 받을 때까지 100통 가까운 전화와 메시지를 하기도 하고, 
+                                            의뢰인이 근무하는 근무처로 찾아와 행패를 부리거나, 의뢰인을 미행하기도 했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            이에 의뢰인은 극심한 스트레스로 인해 정상적인 생활이 불가능해져, 저희 사무실을 찾아오셨습니다.
+                                            <span class="d-block mt-4"></span>
+                                            스토킹범죄의 경우, 대처할 수 있는 방안이 여러 가지 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            담당 변호사는 대처 방안을 알려드린 후, 폭행 및 상해, 스토킹처벌법위반 등으로 고소함과 동시에 접근금지가처분 신청을 했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            우리는 이렇게 조력했습니다.
+                                            <span class="d-block mt-4"></span>
+                                            ① 의뢰인이 상대방으로부터 지속적인 괴롭힘을 당하고 있다는 점에 관한 주장 및 증거자료를 잘 정리하여 제출하였습니다.<br>
+                                            ② 처분의 필요성에 대하여 강조하였습니다.<br>
+                                            ③ 이밖에, 의뢰인이 위험에 빠지지 않도록 결정이 나오기 전이라도 의뢰인의 위험 상황을 계속해서 살피면서, 고소사건의 담당 경찰관에게도 여러 차례 상황을 주지시켰습니다.
+                                            <span class="d-block mt-4"></span>
+                                            담당 변호사가 성심 성의껏 조력한 결과, 가처분 인용 결정을 받을 수 있었고 이후로 상대방이 의뢰인에게 직접 연락하거나 찾아오는 일은 없었습니다.
+                                            <span class="d-block mt-4"></span>
+                                            <img src="/lawhere/images/qna02.png" alt="LAWHERE">
+                                            <span class="d-block mt-4"></span>
+                                            #스토킹 #스토킹범죄 #스토킹처벌법 #스토킹처벌법위반 #접근금지가처분 #교제폭력 #데이트폭력
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹 범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[성범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[성범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹 범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹 범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹 범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                                <!-- s:question -->
+                                <tr class="item">
+                                    <td>
+                                        <div class="q">
+                                            <div>Q.</div>
+                                            <div>[스토킹 범죄] 음주운전을 해서 적발되었습니다. 면허 취소를 막을 수 있는 방법이 있을까요?</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="con">
+                                    <td>
+                                        <div class="a">
+                                            음주운전에 대한 처벌이 강화되었습니다. 사안마다 다르기 때문에 구체적인 정황을 확인해야할 필요성이 있습니다.
+                                            최근 로히어에서 유사한 사례로 벌금 1000만원으로 마무리 된 경우가 있습니다.
+                                            <span class="d-block mt-4"></span>
+                                            관련 사건 수행 사례 : 의뢰인은 음주운전을 해서 면허취소 처분을 받았습니다. 하지만 의뢰인은  택시를 운전하는 생계형 운전자로서
+                                            운전면허가 취소되면 택시운전과 화물차 운전까지 몇 년 동안이나 하지 못하는 절박한 상황이었습니다.
+                                            이에 의뢰인은 다급한 마음으로 면허 취소 처분을 받으면 안된다고 하시면서 법률적인 자문을 구하고자 저희 법률사무소를 찾아주셨습니다.
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- e:question -->
+                            </tbody>
+                        </table>
+                        
+
+                        <!-- s:pagination start -->
+                        <div class="pagination justify-content-center">
+                            <ul>
+                                <li class="pagi_arrow init">최초</li>
+                                <li class="pagi_arrow prev">이전</li>
+                                <li class="is-active">1</li>
+                                <li>2</li>
+                                <li>3</li>
+                                <li>4</li> 
+                                <li class="pagi_arrow next">다음</li>
+                                <li class="pagi_arrow last">마지막</li>
+                            </ul>
+                        </div>
+                        <!-- e:pagination end -->
+                    </div>
+                </div>
+            </div>
+            <!-- //main2 -->
+        </div>
+    </div>
+    <!-- //wrap -->
+
+    <!-- footer -->
+    <div class="footer">
+    </div>
+    <!-- //footer -->
+
+    <script src="../../lawhere/js/jquery-3.7.1.min.js"></script>
+    <script src="../../lawhere/plugins/swiper/swiper.min.js"></script>
+    <script src="../../lawhere/js/ui.js"></script>
+</body>
+</html>

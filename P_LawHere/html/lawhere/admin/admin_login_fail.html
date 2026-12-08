@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>로히어</title>
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/reset.css">
+<link rel="stylesheet" href="http://test.s1.unipware.com/common/css/common.css">
+<link rel="stylesheet" href="/lawhere/css/ui.css">
+<link rel="stylesheet" href="/lawhere/css/admin_ui.css">
+</head>
+<body id="admin_login" class="bg_admin_login">
+
+    <!-- modal login fail -->
+    <div class="modal_popup" id="modalLoginFail" style="display: block;">
+        <div class="modal_wrap_s">
+            <div class="modal_top_w_s">
+                <div class="modal_exit">
+                    <img src="/lawhere/images/icon_exit.svg" alt="LAWHERE">
+                </div>                
+            </div>    
+            <div class="modal_icon">
+                <img src="/lawhere/images/icon_warning.svg" alt="LAWHERE">
+            </div>
+            <div class="modal_warning">ID, PW가 일치하지 않습니다. </div>
+            <div class="modal_btn_w">
+                <button class="modal_btn brown">확인</button>
+                <!-- <button class="modal_btn grey">닫기</button> -->
+            </div>
+        </div>
+    </div>
+    <!-- e:modal login fail -->
+
+    <h1 class="ir_su">PRSP_admin</h1>
+    <div class="header">
+        <h1>
+            <span class="forWeb"><img src="/lawhere/images/logo.svg " alt="LAWHERE"></span>
+            <span class="forMobile_login"><img src="/lawhere/images/logo_m.svg " alt="LAWHERE"></span>
+        </h1>
+    </div>
+
+    <div class="login_w">
+        <div class="login_title">관리자 로그인</div>
+        <div class="login_form">
+            <div>
+                <div>ID</div>
+                <input type="text"id="userId">
+            </div>
+            <div>
+                <div>PW</div>
+                <input type="password"id="userPw">
+            </div>
+        </div>
+        <div>
+            <button class="btn_login" onclick="loginClick()"><a href="admin_index.html"></a>로그인</button>
+        </div>
+    </div>
+
+    <div class="img_login_text">
+
+    </div>
+
+
+    <script src="/lawhere/js/jquery-3.7.1.min.js"></script>
+    <script src="/lawhere/js/ui.js"></script>
+    <script src="/lawhere/js/main.js"></script>
+    <script src="/lawhere/js/admin_ui.js"></script>
+    <script>
+
+        // 로그인 버튼 클릭 시
+        function loginClick(){
+            var Id = document.getElementById('userId').value
+            var Pw = document.getElementById('userPw').value
+
+            if (Id == "q" && Pw == "123"){
+                location.href='admin_index.html'
+            }
+            else{
+                location.href='admin_login_fail.html'
+            }
+        }
+    </script>
+</body>
+</html>
