@@ -1,0 +1,299 @@
+$(function () {
+
+  /* =================================
+     HEADER LOAD
+  ================================= */
+
+  $('#header').load('header.html', function (response, status, xhr) {
+
+    if (status === 'error') {
+      console.error('헤더 로드 실패:', xhr.status, xhr.statusText);
+      return;
+    }
+
+    initHeaderMenu();
+
+  });
+
+
+  /* =================================
+     FOOTER LOAD
+  ================================= */
+
+  $('#footer').load('footer.html', function (response, status, xhr) {
+
+    if (status === 'error') {
+      console.error('푸터 로드 실패:', xhr.status, xhr.statusText);
+      return;
+    }
+
+    initCustomSelect();
+
+  });
+
+
+  /* =================================
+     HEADER MENU CONTROL
+  ================================= */
+
+  function initHeaderMenu() {
+
+    const $header = $('.header');
+
+    /* == PC GNB == */
+
+    const $gnb = $('.gnb');
+    const $pcLnb = $('.gnb .lnb');
+    const $pcDim = $('.gnb_dim');
+
+    // PC 메뉴 열기
+    $gnb.on('mouseenter', function () {
+
+      if (window.innerWidth <= 900) return;
+
+      $header.addClass('active');
+      $pcDim.addClass('active');
+      $pcLnb.addClass('active');
+
+    });
+
+    // PC 메뉴 닫기
+    $header.on('mouseleave', function () {
+
+      if (window.innerWidth <= 900) return;
+
+      $header.removeClass('active');
+      $pcDim.removeClass('active');
+      $pcLnb.removeClass('active');
+
+    });
+
+
+    /* == 모바일 GNB == */
+
+    const $mMenu = $('.m_menu');
+    const $mGnb = $('.m_gnb');
+    const $mDim = $('.m_gnb_dim');
+
+    // 모바일 메뉴 열기
+    function openMenu() {
+
+      $mMenu.addClass('active').attr('aria-expanded', 'true');
+      $mGnb.addClass('active');
+      $mDim.addClass('active');
+
+      $('body').css('overflow', 'hidden');
+
+    }
+
+    // 모바일 메뉴 닫기
+    function closeMenu() {
+
+      $mMenu.removeClass('active').attr('aria-expanded', 'false');
+      $mGnb.removeClass('active');
+      $mDim.removeClass('active');
+
+      // 아코디언 전체 초기화
+      $('.m_gnb_list > li')
+        .removeClass('active')
+        .children('.m_gnb_depth2')
+        .stop(true, true)
+        .slideUp(0);
+
+      $('body').css('overflow', '');
+
+    }
+
+    // 햄버거 버튼 클릭
+    $mMenu.on('click', function (e) {
+
+      e.preventDefault();
+
+      if ($mGnb.hasClass('active')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+
+    });
+
+    // 닫기 버튼 클릭
+    $('.m_gnb_close').on('click', function () {
+      closeMenu();
+    });
+
+    // 딤 영역 클릭
+    $mDim.on('click', function () {
+      closeMenu();
+    });
+
+
+    /* == 모바일 아코디언 == */
+
+    $('.m_gnb_depth1').on('click', function () {
+
+      const $item = $(this).closest('li');
+      const $sub = $item.children('.m_gnb_depth2');
+
+      if ($item.hasClass('active')) {
+
+        // 현재 메뉴 닫기
+        $item.removeClass('active');
+        $sub.stop(true, true).slideUp(300);
+
+      } else {
+
+        // 다른 메뉴 닫기
+        $item
+          .addClass('active')
+          .siblings()
+          .removeClass('active')
+          .children('.m_gnb_depth2')
+          .stop(true, true)
+          .slideUp(300);
+
+        // 현재 메뉴 열기
+        $sub.stop(true, true).slideDown(300);
+
+      }
+
+    });
+
+
+    /* == ESC KEY == */
+
+    $(document).on('keydown.headerMenu', function (e) {
+
+      if (e.key === 'Escape') {
+        closeMenu();
+      }
+
+    });
+
+
+    /* == RESPONSIVE == */
+
+    $(window).on('resize.headerMenu', function () {
+
+      if (window.innerWidth > 900) {
+
+        // 모바일 메뉴 초기화
+        closeMenu();
+
+      } else {
+
+        // PC 메뉴 초기화
+        $header.removeClass('active');
+        $pcDim.removeClass('active');
+        $pcLnb.removeClass('active');
+
+      }
+
+    });
+
+  }
+
+
+  /* =================================
+     CUSTOM SELECT
+  ================================= */
+
+  function initCustomSelect() {
+
+    // 커스텀 셀렉트 생성
+    $('.custom_select').each(function () {
+
+      // 이미 생성된 경우 중복 방지
+      if ($(this).next('.custom_select').length) return;
+
+      const $select = $(this);
+
+      const classes = $select.attr('class');
+      const placeholder = $select.attr('placeholder') || '선택';
+
+      let template = '<div class="' + classes + '">';
+      template += '<span class="custom_select_trigger">' + placeholder + '</span>';
+      template += '<div class="custom_options">';
+
+      $select.find('option').each(function () {
+
+        const value = $(this).val();
+        const text = $(this).html();
+
+        template += '<span class="custom_option" data-value="' + value + '">';
+        template += text;
+        template += '</span>';
+
+      });
+
+      template += '</div></div>';
+
+      $select.wrap('<div class="custom_select_wrapper"></div>');
+      $select.hide();
+      $select.after(template);
+
+    });
+
+
+    // 셀렉트 열기 / 닫기
+    $(document)
+      .off('click.customSelect', '.custom_select_trigger')
+      .on('click.customSelect', '.custom_select_trigger', function (e) {
+
+        e.stopPropagation();
+
+        const $select = $(this).closest('.custom_select');
+
+        // 다른 셀렉트 닫기
+        $('.custom_select').not($select).removeClass('opened');
+
+        // 현재 셀렉트 토글
+        $select.toggleClass('opened');
+
+      });
+
+
+    // 옵션 선택
+    $(document)
+      .off('click.customSelect', '.custom_option')
+      .on('click.customSelect', '.custom_option', function (e) {
+
+        e.stopPropagation();
+
+        const $option = $(this);
+        const $wrapper = $option.closest('.custom_select_wrapper');
+        const $select = $wrapper.find('select');
+
+        const value = $option.attr('data-value');
+        const text = $option.text();
+
+        // 원본 select 값 변경
+        $select.val(value).trigger('change');
+
+        // 선택된 옵션 표시
+        $option
+          .addClass('selection')
+          .siblings()
+          .removeClass('selection');
+
+        // 선택된 텍스트 표시
+        $wrapper.find('.custom_select_trigger').text(text);
+
+        // 옵션 닫기
+        $wrapper.find('.custom_select').removeClass('opened');
+
+      });
+
+
+    // 외부 영역 클릭 시 닫기
+    $(document)
+      .off('click.customSelectOutside')
+      .on('click.customSelectOutside', function () {
+
+        $('.custom_select').removeClass('opened');
+
+      });
+
+  }
+
+});
