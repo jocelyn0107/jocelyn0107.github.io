@@ -31,6 +31,20 @@ $(function () {
 
   });
 
+  /* =================================
+     QUICK MENU LOAD
+  ================================= */
+  $('#quick').load('quick_menu.html', function (response, status, xhr) {
+
+    if (status === 'error') {
+      console.error('퀵 메뉴 로드 실패:', xhr.status, xhr.statusText);
+      return;
+    }
+
+    initQuickMenu();
+
+  });
+
 
   /* =================================
      HEADER MENU CONTROL
@@ -69,7 +83,7 @@ $(function () {
     });
 
 
-    /* == 모바일 GNB == */
+    // 모바일 GNB
 
     const $mMenu = $('.m_menu');
     const $mGnb = $('.m_gnb');
@@ -128,7 +142,7 @@ $(function () {
     });
 
 
-    /* == 모바일 아코디언 == */
+    // 모바일 아코디언
 
     $('.m_gnb_depth1').on('click', function () {
 
@@ -160,7 +174,7 @@ $(function () {
     });
 
 
-    /* == ESC KEY == */
+    // ESC KEY
 
     $(document).on('keydown.headerMenu', function (e) {
 
@@ -171,7 +185,7 @@ $(function () {
     });
 
 
-    /* == RESPONSIVE == */
+    // RESPONSIVE
 
     $(window).on('resize.headerMenu', function () {
 
@@ -295,5 +309,56 @@ $(function () {
       });
 
   }
+
+  function initQuickMenu() {
+    // quick menu
+    const $quickMenu = $('.quick_menu');
+    const $quickTop = $('.quick_top');
+
+    // 스크롤 위치에 따라 퀵메뉴 노출
+    $(window).on('scroll', function () {
+
+      if ($(this).scrollTop() > 300) {
+        $quickMenu.addClass('active');
+      } else {
+        $quickMenu.removeClass('active');
+      }
+
+    });
+
+    // 페이지 최상단 이동
+    $quickTop.on('click', function () {
+
+      $('html, body').stop().animate({
+        scrollTop: 0
+      }, 500);
+
+    });
+  }
+
+  $(function () {
+  const $visual = $('.visual_wrap');
+
+  if (!$visual.length) return;
+
+  const visualTop = $visual.offset().top;
+  const visualHeight = $visual.outerHeight();
+
+  $(window).on('scroll', function () {
+    const scrollTop = $(this).scrollTop();
+
+    // 비주얼 영역에서 스크롤한 거리
+    const progress = Math.max(
+      0,
+      Math.min(1, scrollTop / (visualTop + visualHeight))
+    );
+
+    // 최대 1.2배 확대
+    const scale = 1 + (progress * 0.2);
+
+    $visual[0].style.setProperty('--visual-scale', scale);
+  });
+});
+
 
 });
