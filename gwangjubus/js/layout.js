@@ -336,29 +336,80 @@ $(function () {
     });
   }
 
+  // 서브페이지 비주얼영역 스크롤효과
   $(function () {
-  const $visual = $('.visual_wrap');
+    const $visual = $('.visual_wrap');
 
-  if (!$visual.length) return;
+    if (!$visual.length) return;
 
-  const visualTop = $visual.offset().top;
-  const visualHeight = $visual.outerHeight();
+    const visualTop = $visual.offset().top;
+    const visualHeight = $visual.outerHeight();
 
-  $(window).on('scroll', function () {
-    const scrollTop = $(this).scrollTop();
+    $(window).on('scroll', function () {
+      const scrollTop = $(this).scrollTop();
 
-    // 비주얼 영역에서 스크롤한 거리
-    const progress = Math.max(
-      0,
-      Math.min(1, scrollTop / (visualTop + visualHeight))
-    );
+      // 비주얼 영역에서 스크롤한 거리
+      const progress = Math.max(
+        0,
+        Math.min(1, scrollTop / (visualTop + visualHeight))
+      );
 
-    // 최대 1.2배 확대
-    const scale = 1 + (progress * 0.2);
+      // 최대 1.2배 확대
+      const scale = 1 + (progress * 0.2);
 
-    $visual[0].style.setProperty('--visual-scale', scale);
+      $visual[0].style.setProperty('--visual-scale', scale);
+    });
   });
-});
+
+
+  // 탭메뉴
+  $(function () {
+
+    $('.tab_title > div').on('click', function () {
+
+      const $this = $(this);
+      const index = $this.index();
+
+      // 탭 활성화
+      $this.addClass('active').siblings().removeClass('active');
+
+      // 콘텐츠 전환
+      $('.tab_contents_area > .tab_contents')
+        .removeClass('on')
+        .eq(index)
+        .addClass('on');
+
+    });
+
+  });
+
+  // 아코디언
+  $(function () {
+
+    $('.faq_question').on('click', function () {
+
+      const $item = $(this).closest('.faq_item');
+      const $answer = $item.find('.faq_answer');
+
+      // 이미 열린 항목을 클릭한 경우
+      if ($item.hasClass('active')) {
+        $item.removeClass('active');
+        $answer.stop().slideUp(300);
+        return;
+      }
+
+      // 다른 항목 닫기
+      $('.faq_item').removeClass('active');
+      $('.faq_answer').stop().slideUp(300);
+
+      // 클릭한 항목 열기
+      $item.addClass('active');
+      $answer.stop().slideDown(300);
+
+    });
+
+  });
+
 
 
 });

@@ -36,6 +36,7 @@ body, h1, h2, h3, h4, h5, h6, b, table, th, tr, td, strong, footer, div, input, 
 }
 body{
   overflow-x: hidden;
+  line-height: 1.5;
 }
 *::placeholder{
   color: var(--color-placeholer);
@@ -45,12 +46,15 @@ body{
 .no_scroll {
   overflow: hidden;
 }
-
+.color_main{
+  color: var(--color-primary) !important;
+}
 .wrap{
   max-width: 1800px;
   width: 100%;
   padding: 0 50px;
   margin: 0 auto;
+  overflow-x: hidden;
 }
 .letter_spa_0{
   letter-spacing: 0;
@@ -166,7 +170,7 @@ body{
   transition: height 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .header.active::before {
-  height: 370px;
+  height: 410px;
 }
 .gnb .lnb {
   display: block;
@@ -445,7 +449,7 @@ body{
 
 
 section.left_side{
-  width: 300px;
+  min-width: 220px;
   text-align: center;
 }
 section.left_side .title{
@@ -501,6 +505,7 @@ section.left_side .lnb_area a.not:hover{
 section.common{
   width: 100%;
   max-width: 1300px;
+  padding: 0 40px;
 }
 section.common .title{
   width: 100%;
@@ -805,7 +810,7 @@ footer .wrap{
   width: 100%;
 }
 .table_wrap{
-  max-height: 352px;
+  max-height: 500px;
   overflow: auto;
 }
 .table {
@@ -838,6 +843,16 @@ table caption{
   top: 0;
   z-index: 10;
   vertical-align: middle;
+}
+.table th.line{
+  border-top: 1px solid var(--color-gray);
+  border-right: 1px solid var(--color-gray);
+}
+.table th.line_top{
+  border-top: 1px solid var(--color-gray);
+}
+.table tr:last-of-type th.line{
+  border-bottom: 1px solid var(--color-gray);
 }
 .table tr td{
   vertical-align: middle;
@@ -900,7 +915,6 @@ table caption{
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 0 40px;
   box-sizing: border-box;
 }
 .bis_intro_top {
@@ -1101,14 +1115,14 @@ h2 {
 .service_wrap{
   width: 100%;
 }
-.service_wrap .sub_title{
+.sub_title{
   position: relative;
   padding-left: 20px;
   font-size: 22px;
   font-weight: 800;
   margin: 30px 0 18px 0;
 }
-.service_wrap .sub_title::before{
+.sub_title::before{
   content: '';
   position: absolute;
   left: 0;
@@ -1184,6 +1198,128 @@ figure.half{
 }
 /* e: related_info */
 
+/* s: price_info */
+.tab_title{
+  display: flex;
+  flex-wrap: wrap;
+}
+.tab_title div{
+  cursor: pointer;
+  width: 20%;
+  background: var(--footer-bg);
+  padding: 18px 0;
+  font-size: 20px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  transition: all 0.4s;
+  border-bottom: 1px solid var(--color-gray);
+}
+.tab_title.three div{
+  width: 25%;
+}
+.tab_title div.active{
+  background: var(--color-primary);
+  color: var(--color-white);
+  transition: all 0.4s;
+}
+.tab_contents_area {
+  width: 100%;
+  margin: 40px 0;
+}
+.tab_contents {
+  display: none;
+}
+.tab_contents.on {
+  display: block;
+}
+.price h2{
+  margin: 40px 0 8px;
+}
+.price p{
+  line-height: 1.7;
+}
+.price p.mb{
+  margin-bottom: 16px;
+}
+.price p span{
+  color: var(--color-primary);
+}
+.faq_wrap {
+  width: 100%;
+  border-top: 1px solid var(--color-gray);
+}
+.faq_item {
+  width: 100%;
+  border-bottom: 1px solid var(--color-gray);
+}
+.faq_question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 39px;
+  padding: 16px 15px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.faq_icon {
+  flex-shrink: 0;
+  width: 24px;
+  font-family: 'SUIT';
+  color: var(--color-primary);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+.faq_question p {
+  flex: 1;
+  margin: 0;
+  padding: 0 15px 0 20px;
+}
+
+.faq_arrow {
+  position: relative;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  margin-left: 10px;
+}
+.faq_arrow::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #999;
+  border-bottom: 2px solid #999;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.faq_item.active .faq_arrow::before {
+  top: 0px;
+  transform: rotate(225deg);
+}
+.faq_answer {
+  display: none;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--color-gray);
+}
+.faq_answer_inner {
+  padding: 20px 45px;
+  font-size: 16px;
+}
+.faq_item.active .faq_question {
+  background: var(--color-white);
+}
+/* e: price_info */
+
 
 
 
@@ -1222,7 +1358,7 @@ figure.half{
   section.left_side{
     display: none;
   }
-  .bis_intro {
+  section.common {
     padding: 0;
   }
 }
@@ -1302,6 +1438,31 @@ figure.half{
     width: 20px;
     height: 20px;
   }
+  .tab_title div, .tab_title.three div{
+    width: 50%;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .tab_title div:nth-of-type(1){
+    border: 1px solid var(--color-gray);
+  }
+  .tab_title div:nth-of-type(2){
+    border: 1px solid var(--color-gray);
+    border-left: 0;
+  }
+  .tab_title div:nth-of-type(3){
+    border: 1px solid var(--color-gray);
+    border-top: 0;
+  }
+  .tab_title div:nth-of-type(4){
+    border: 1px solid var(--color-gray);
+    border-left: 0;
+    border-top: 0;
+  }
+  .tab_title div:nth-of-type(5){
+    border: 1px solid var(--color-gray);
+    border-top: 0;
+  }
 }
 @media (max-width: 620px) {
   .wrap{
@@ -1309,6 +1470,9 @@ figure.half{
   }
   .header {
     padding: 20px;
+  }
+  .tab_title div{
+    font-size: 16px;
   }
 }
 @media (max-width: 500px) {
@@ -1329,7 +1493,9 @@ figure.half{
   }
 }
 @media (max-width: 425px) {
-
+  .tab_title div{
+    font-size: 15px;
+  }
 }
 @media (max-width: 380px) {
 
