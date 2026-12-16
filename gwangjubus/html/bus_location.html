@@ -35,10 +35,57 @@
   <main>
     <div class="wrap">
       <!-- s: section -->
-      <section class="common">
-        
+      
+<!-- s: bus location -->
+<section class="common bus_location">
 
-      </section>
+  <!-- 제목 -->
+  <div class="location_header">
+    <div>
+      <span class="location_label">실시간 운행정보</span>
+      <h2>버스 실시간 위치</h2>
+      <p>노선별 버스 운행 현황을 확인할 수 있습니다.</p>
+    </div>
+
+    <button type="button" class="refresh_btn" id="refreshBtn">
+      ↻ 새로고침
+    </button>
+  </div>
+
+  <!-- 노선 정보 -->
+  <div class="route_info">
+    <div class="route_number">순환01</div>
+
+    <div class="route_detail">
+      <strong>광주광역시 순환노선</strong>
+      <span>기점 : 광주역</span>
+      <span>종점 : 광주역</span>
+    </div>
+
+    <div class="route_status">운행 중</div>
+  </div>
+
+  <!-- 범례 -->
+  <div class="route_legend">
+    <span><i class="stop_dot"></i> 일반 정류장</span>
+    <span><i class="endpoint_dot"></i> 기점 / 종점</span>
+    <span><i class="bus_dot"></i> 운행 중인 버스</span>
+    <span><i class="transfer_dot"></i> 환승 정류장</span>
+  </div>
+
+  <!-- 노선도 -->
+  <div class="route_map_wrap">
+    <div class="route_map">
+      <svg id="routeSvg"
+           viewBox="0 0 1200 600"
+           xmlns="http://www.w3.org/2000/svg">
+      </svg>
+    </div>
+  </div>
+
+</section>
+<!-- e: bus location -->
+
       <!-- e: section -->
     </div>
   </main>
@@ -47,6 +94,7 @@
 
   <script src="../common/js/jquery-3.7.1.min.js"></script>
   <script src="../js/layout.js"></script>
+  <script src="../js/bus_location.js"></script>
 </body>
 
 </html>
