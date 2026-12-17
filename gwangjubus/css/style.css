@@ -1361,6 +1361,12 @@ p.p_left{
 .faq_item.active .faq_question {
   background: var(--color-white);
 }
+.trans_img{
+  max-width: 1000px;
+  border: 1px solid var(--color-gray);
+  border-radius: 10px;
+  overflow: hidden;
+}
 /* e: price_info */
 
 /* s: free_card */
