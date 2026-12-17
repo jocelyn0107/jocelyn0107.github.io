@@ -1706,7 +1706,7 @@ span.strong{
 /* s: bus_location */
 .bt_wrap{
   display: flex;
-  height: calc(100vh - 102px);
+  min-height: calc(100vh - 102px);
 }
 .bt_side{
   width: 400px;
@@ -1954,6 +1954,15 @@ section.sitemap h2 span{
   }
   .site_gnb{
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bt_side {
+    display: none;
+  }
+  .bt_wrap{
+    min-height: none;
+  }
+  .bus_location {
+    width: 100%;
   }
 }
 @media (max-width: 900px) {
