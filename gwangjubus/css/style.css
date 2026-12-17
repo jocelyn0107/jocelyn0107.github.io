@@ -12,6 +12,7 @@
   --color-red: #b8433a;
   --color-purple: #6d3fc4;
   --color-brown: #8a6a0c;
+  --color-line: #e1e5eb;
 
 
 
@@ -1698,55 +1699,6 @@ span.strong{
   width: calc(100% - 400px);
   padding: 20px 24px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-/* 노선 정보 */
-.route_info {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-}
-
-
-
-
-
-
-.route_detail {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
-.route_detail strong {
-  font-size: 17px;
-}
-
-.route_detail span {
-  color: #777;
-  font-size: 14px;
-}
-
-.route_status {
-  color: #16834a;
-  font-weight: 700;
-  font-size: 14px;
-}
-
 /* 범례 */
 .route_legend {
   display: flex;
@@ -1755,127 +1707,112 @@ span.strong{
   margin-bottom: 10px;
   font-size: 15px;
 }
-
 .route_legend span {
   display: flex;
   align-items: center;
   gap: 7px;
 }
-
 .stop_dot,
 .bus_dot,
 .row_dot {
   display: inline-block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
 }
-
 .stop_dot {
-  border: 1px solid var(--color-black);
+  border: 2px solid #9aa1ac;
   background: var(--color-white);
 }
-
 .bus_dot {
   background: var(--color-primary);
 }
-
 .row_dot {
   background: var(--color-green);
 }
-
-
-/* 노선도 */
 .route_map_wrap {
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-white);
 }
-
 .route_map {
   width: 100%;
   min-width: 850px;
 }
-
 .route_map svg {
   display: block;
   width: 100%;
   height: auto;
 }
-
-/* 노선 선 */
 .route_line {
   fill: none;
-  stroke: #999;
+  stroke: var(--color-line);
   stroke-width: 1.5;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-
-/* 정류장 */
 .stop_circle {
-  fill: #fff;
-  stroke: #555;
+  fill: var(--color-white);
+  stroke: #9aa1ac;
   stroke-width: 1.2;
+  cursor: pointer;
 }
-
 .stop_number {
-  fill: #0752d5;
+  fill: var(--color-primary);
   font-size: 14px;
   font-weight: 500;
   text-anchor: middle;
+  cursor: pointer;
 }
-
 .stop_name {
-  fill: #222;
+  fill: var(--color-text);
   font-size: 16px;
   font-weight: 600;
   text-anchor: middle;
+  cursor: pointer;
 }
-
-/* 기점 및 종점 */
 .route_endpoint {
-  fill: #fff;
-  stroke: #0752d5;
+  fill: var(--color-white);
+  stroke: var(--color-primary);
   stroke-width: 2;
+  cursor: pointer;
 }
-
 .endpoint_label {
-  fill: #fff;
-  font-size: 11px;
-  font-weight: 700;
+  fill: var(--color-red);
+  font-size: 12px;
+  font-weight: 600;
   text-anchor: middle;
 }
-
-/* 버스 위치 */
 .bus_marker {
-  fill: #0752d5;
-  stroke: #fff;
+  stroke: var(--color-white);
   stroke-width: 2;
 }
 .bus_text {
   fill: #fff;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: middle;
 }
 .bus_number {
-  fill: #222;
+  fill: var(--color-text);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-anchor: middle;
 }
-
-
-
+.bus_blue{
+  fill: var(--color-primary);
+}
+.bus_green {
+  fill: var(--color-green);
+}
+.bus_icon {
+  fill: #fff;
+}
 /* e: bus_location */
-
-
-
 
 
 

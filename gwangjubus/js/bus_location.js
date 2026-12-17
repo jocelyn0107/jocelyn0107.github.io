@@ -49,10 +49,11 @@ const routeStops = [
 /* 2. 버스 위치 데이터
    실제 API 연동 전까지 샘플 사용 */
 const sampleBuses = [
-  { stopIndex: 6, number: '3982' },
-  { stopIndex: 11, number: '3958' },
-  { stopIndex: 18, number: '3970' },
-  { stopIndex: 27, number: '6466' }
+  { stopIndex: 0, number: '3982', color: 'bus_blue' },
+  { stopIndex: 6, number: '3982', color: 'bus_blue' },
+  { stopIndex: 11, number: '3958', color: 'bus_green' },
+  { stopIndex: 18, number: '3970', color: 'bus_green' },
+  { stopIndex: 27, number: '6466', color: 'bus_blue' }
 ];
 
 
@@ -138,25 +139,24 @@ function renderRoute() {
       <g
         class="stop_item"
         data-index="${index}"
-        style="cursor:pointer;"
       >
 
         ${
           isEndpoint
             ? `
               <rect
-                x="${point.x - 28}"
-                y="${point.y - 44}"
-                width="56"
+                x="${point.x - 18}"
+                y="${point.y + 54}"
+                width="38"
                 height="20"
                 rx="5"
-                fill="#0051D9"
+                fill="#fbeeec"
               />
 
               <text
                 class="endpoint_label"
                 x="${point.x}"
-                y="${point.y - 30}"
+                y="${point.y + 68}"
               >
                 ${isStart ? '기점' : '종점'}
               </text>
@@ -168,13 +168,13 @@ function renderRoute() {
           class="${isEndpoint ? 'route_endpoint' : 'stop_circle'}"
           cx="${point.x}"
           cy="${point.y}"
-          r="${isEndpoint ? 6 : 4.5}"
+          r="${isEndpoint ? 7.5 : 6}"
         />
 
         <text
           class="stop_number"
           x="${point.x}"
-          y="${point.y + 30}"
+          y="${point.y + 28}"
         >
           ${point.no}
         </text>
@@ -182,7 +182,7 @@ function renderRoute() {
         <text
           class="stop_name"
           x="${point.x}"
-          y="${point.y + 50}"
+          y="${point.y + 44}"
         >
           ${point.name}
         </text>
@@ -202,25 +202,26 @@ function renderRoute() {
     html += `
       <g>
 
-        <circle
-          class="bus_marker"
-          cx="${point.x}"
-          cy="${point.y}"
-          r="12"
+        <rect
+          class="bus_marker ${bus.color || ''}"
+          x="${point.x - 15}"
+          y="${point.y - 15}"
+          width="30"
+          height="30"
+          rx="6"
         />
 
-        <text
-          class="bus_text"
-          x="${point.x}"
-          y="${point.y}"
+        <g
+          class="bus_icon"
+          transform="translate(${point.x - 10}, ${point.y - 10})"
         >
-          B
-        </text>
+          <path d="M6 2C4.34375 2 3 3.34375 3 5V14C3 14.9312 3.6375 15.7156 4.5 15.9375V17C4.5 17.5531 4.94687 18 5.5 18H6C6.55312 18 7 17.5531 7 17V16H13V17C13 17.5531 13.4469 18 14 18H14.5C15.0531 18 15.5 17.5531 15.5 17V15.9375C16.3625 15.7156 17 14.9312 17 14V5C17 3.34375 15.6562 2 14 2H6ZM5 6C5 5.44688 5.44688 5 6 5H14C14.5531 5 15 5.44688 15 6V9C15 9.55312 14.5531 10 14 10H6C5.44688 10 5 9.55312 5 9V6ZM6 12C6.55312 12 7 12.4469 7 13C7 13.5531 6.55312 14 6 14C5.44688 14 5 13.5531 5 13C5 12.4469 5.44688 12 6 12ZM14 12C14.5531 12 15 12.4469 15 13C15 13.5531 14.5531 14 14 14C13.4469 14 13 13.5531 13 13C13 12.4469 13.4469 12 14 12Z" />
+        </g>
 
         <text
           class="bus_number"
           x="${point.x}"
-          y="${point.y - 15}"
+          y="${point.y - 19}"
         >
           ${bus.number}
         </text>
@@ -229,11 +230,10 @@ function renderRoute() {
     `;
   });
 
-
   svg.innerHTML = html;
   
   // 정류장 클릭 이벤트
-  svg.querySelectorAll('.stop_item').forEach(item => {
+  svg.querySelectorAll('.stop_circle').forEach(item => {
 
     item.addEventListener('click', function () {
 
