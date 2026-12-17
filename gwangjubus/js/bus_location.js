@@ -150,7 +150,7 @@ function renderRoute() {
                 width="56"
                 height="20"
                 rx="5"
-                fill="#0752d5"
+                fill="#0051D9"
               />
 
               <text
@@ -241,6 +241,11 @@ function renderRoute() {
     });
 
   });
+  // SVG 높이 자동 계산
+  const totalRows = Math.ceil(routeStops.length / columns);
+  const svgHeight = 80 + (totalRows - 1) * gapY + 100;
+
+  svg.setAttribute('viewBox', `0 0 1200 ${svgHeight}`);
 
 }
 

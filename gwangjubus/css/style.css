@@ -8,6 +8,10 @@
   --color-pale-blue: #f4f7fd;
   --color-pale-gray: #fbfbfc;
   --color-gray: #c9d2df;
+  --color-green: #2f7d4c;
+  --color-red: #b8433a;
+  --color-purple: #6d3fc4;
+  --color-brown: #8a6a0c;
 
 
 
@@ -820,6 +824,9 @@ footer .wrap{
 .table_wrap{
   overflow: auto;
 }
+.table_wrap_scroll{
+  max-height: 542px;
+}
 .table {
   width: 100%;
   table-layout: auto;
@@ -1386,6 +1393,19 @@ figure.half{
 }
 /* e: free_card */
 
+/* s: bus_stop_num */
+.bus_stop_name_ko{
+  cursor: pointer;
+  text-align: left !important;
+}
+.bus_stop_name_en{
+  text-align: left !important;
+}
+.table_hover .bus_stop_name_ko:hover span{
+  font-weight: 600;
+}
+/* e: bus_stop_num */
+
 /* s: notice */
 .search_area{
   width: 100%;
@@ -1416,13 +1436,13 @@ figure.half{
 .search_area .custom_select.opened .custom_options {
   height: fit-content;
 }
-.search_area .search { 
+.search { 
   width: 100%;
   display: flex; 
   align-items: center; 
   gap: 8px; 
 }
-.search_area .search_box {
+.search_box {
   max-width: 500px;
   width: 100%;
   min-width: 0;
@@ -1436,16 +1456,16 @@ figure.half{
   border: 1px solid var(--color-gray);
   box-sizing: border-box;
 }
-.search_area .search_box img{
+.search_box img{
   width: 22px;
 }
-.search_area .search_input {
+.search_input {
   min-width: 0;
   border: none;
   outline: none;
   color: var(--color-text);
 }
-.search_area .search_input::placeholder { 
+.search_input::placeholder { 
   color: var(--color-placeholer); 
 }
 .table_ellipsis {
@@ -1513,7 +1533,6 @@ figure.half{
   filter: brightness(0) saturate(100%) invert(0%) sepia(100%) saturate(0%) hue-rotate(264deg) brightness(101%) contrast(102%);
 }
 /* e: pagination */
-
 
 /* s: notice_detail */
 .nt_detail_title { 
@@ -1663,47 +1682,33 @@ span.strong{
 
 
 /* s: bus_location */
-
-
-.bus_location {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-/* 상단 제목 */
-.location_header {
+.bt_wrap{
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 25px;
+  height: calc(100vh - 102px);
+}
+.bt_side{
+  width: 400px;
+  padding: 20px 24px 0;
+  border-right: 1px solid var(--color-border);
+}
+.bt_side .search_box{
+  border-radius: 10px;
+}
+.bus_location {
+  width: calc(100% - 400px);
+  padding: 20px 24px;
 }
 
-.location_label {
-  color: #0752d5;
-  font-size: 14px;
-  font-weight: 700;
-}
 
-.location_header h2 {
-  margin: 8px 0;
-  font-size: 26px;
-}
 
-.location_header p {
-  margin: 0;
-  color: #777;
-  font-size: 15px;
-}
 
-.refresh_btn {
-  padding: 10px 18px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 14px;
-}
+
+
+
+
+
+
+
 
 /* 노선 정보 */
 .route_info {
@@ -1715,18 +1720,10 @@ span.strong{
   border-radius: 8px;
 }
 
-.route_number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 65px;
-  height: 45px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  background: #0752d5;
-  color: #fff;
-  font-weight: 700;
-}
+
+
+
+
 
 .route_detail {
   display: flex;
@@ -1755,8 +1752,8 @@ span.strong{
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  margin: 25px 0 15px;
-  font-size: 13px;
+  margin-bottom: 10px;
+  font-size: 15px;
 }
 
 .route_legend span {
@@ -1767,31 +1764,26 @@ span.strong{
 
 .stop_dot,
 .bus_dot,
-.transfer_dot,
-.endpoint_dot {
+.row_dot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
 }
 
 .stop_dot {
-  border: 1px solid #555;
-  background: #fff;
+  border: 1px solid var(--color-black);
+  background: var(--color-white);
 }
 
 .bus_dot {
-  background: #0752d5;
+  background: var(--color-primary);
 }
 
-.transfer_dot {
-  background: #20a66b;
+.row_dot {
+  background: var(--color-green);
 }
 
-.endpoint_dot {
-  border: 2px solid #0752d5;
-  background: #fff;
-}
 
 /* 노선도 */
 .route_map_wrap {
@@ -2047,7 +2039,7 @@ span.strong{
   .process .arrow {
     flex-basis: 14px;
   }
-  .search_area .search_box {
+  .search_box {
     max-width: 100%;
   }
   .price .img_text{
